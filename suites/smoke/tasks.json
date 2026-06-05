@@ -1,0 +1,38 @@
+{
+  "tasks": [
+    {
+      "name": "fizzbuzz_py",
+      "tier": 1,
+      "language": "python",
+      "prompt": "Create a file called fizzbuzz.py with a function fizzbuzz(n) that returns a list of strings from 1 to n. For multiples of 3 use 'Fizz', multiples of 5 use 'Buzz', multiples of both use 'FizzBuzz', otherwise the number as a string. Run the verification before stopping.",
+      "setup_files": {},
+      "verify": {
+        "command": "python3 - <<'PY'\nimport sys\nsys.path.insert(0, '.')\nfrom fizzbuzz import fizzbuzz\nexpected = ['1','2','Fizz','4','Buzz','Fizz','7','8','Fizz','Buzz','11','Fizz','13','14','FizzBuzz']\nassert fizzbuzz(15) == expected\nprint('PASS')\nPY"
+      }
+    },
+    {
+      "name": "fix_off_by_one_go",
+      "tier": 2,
+      "language": "go",
+      "prompt": "The file counter.go has an off-by-one bug in Count. It should return the sum of integers from 1 to n inclusive. Fix the bug and run go test ./... before stopping.",
+      "setup_files": {
+        "go.mod": "module benchtest\n\ngo 1.23\n",
+        "counter.go": "package main\n\nfunc Count(n int) int {\n\ttotal := 0\n\tfor i := 1; i < n; i++ {\n\t\ttotal += i\n\t}\n\treturn total\n}\n",
+        "counter_test.go": "package main\n\nimport \"testing\"\n\nfunc TestCount(t *testing.T) {\n\tcases := map[int]int{1: 1, 5: 15, 10: 55}\n\tfor n, want := range cases {\n\t\tif got := Count(n); got != want {\n\t\t\tt.Fatalf(\"Count(%d) = %d, want %d\", n, got, want)\n\t\t}\n\t}\n}\n"
+      },
+      "verify": {
+        "command": "go test ./..."
+      }
+    },
+    {
+      "name": "sum_array_js",
+      "tier": 1,
+      "language": "javascript",
+      "prompt": "Create a file called sum.js that exports a function sum(arr), returning the sum of all numbers in the array and 0 for an empty array. Run the verification before stopping.",
+      "setup_files": {},
+      "verify": {
+        "command": "node - <<'JS'\nconst mod = require('./sum.js');\nconst sum = typeof mod === 'function' ? mod : mod.sum;\nif (typeof sum !== 'function') throw new Error('sum is not a function');\nif (sum([]) !== 0) throw new Error('empty array failed');\nif (sum([1, 2, 3]) !== 6) throw new Error('basic sum failed');\nif (sum([-1, 1]) !== 0) throw new Error('negative sum failed');\nconsole.log('PASS');\nJS"
+      }
+    }
+  ]
+}

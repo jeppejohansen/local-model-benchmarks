@@ -1,0 +1,8 @@
+/bin/
+/data/polyglot/
+/runs/
+/results/raw/
+*.log
+*.test.log
+*.tmp
+.DS_Store
